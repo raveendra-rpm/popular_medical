@@ -1975,8 +1975,15 @@ h1, h2, h3, h4 {
   object-position: center 30%;
 }
 .service-card-copy {
-  padding: 3.5rem clamp(1.05rem, 2vw, 1.5rem) 1.35rem;
-  background: linear-gradient(to bottom, transparent, var(--teal-950) 3.1rem);
+  padding: 5.25rem clamp(1.05rem, 2vw, 1.5rem) 1.35rem;
+  background: linear-gradient(
+    to bottom,
+    rgb(16 55 55 / 0) 0,
+    rgb(16 55 55 / .22) 1.6rem,
+    rgb(16 55 55 / .64) 3.6rem,
+    rgb(16 55 55 / .88) 5.25rem,
+    rgb(22 75 73 / .98) 100%
+  );
 }
 .pharmacy-services .service-card h3 {
   color: var(--white);

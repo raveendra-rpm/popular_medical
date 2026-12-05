@@ -150,7 +150,7 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">Find a pharmacy branch</h2>
-          <p class="section-desc">Check hours, call the pharmacy or get directions.</p>
+          <p class="section-desc">Check pharmacy hours, find the counter inside the hospital, or get directions.</p>
         </div>
 
         <div class="branches-grid">
@@ -168,7 +168,7 @@
               <div class="branch-meta-list">
                 <div class="branch-meta-item">
 
-                  <span><strong>Timings:</strong> <span data-branch-field="blw.timings">Open 24 × 7 — OPD: 9 AM – 8 PM</span></span>
+                  <span><strong>Pharmacy hours:</strong> <span data-branch-field="blw.pharmacyHours">Open 24×7</span></span>
                 </div>
                 <div class="branch-meta-item">
 
@@ -177,7 +177,7 @@
               </div>
             </div>
             <div class="branch-card-footer">
-              <a href="blw-varanasi.html" class="btn btn-primary btn-sm">View BLW branch</a>
+              <a href="blw-varanasi.html#visit" class="btn btn-primary btn-sm">View BLW branch</a>
               <a href="https://maps.app.goo.gl/8KVyxNdETY219tRD6" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Get directions</a>
             </div>
           </article>
@@ -196,7 +196,7 @@
               <div class="branch-meta-list">
                 <div class="branch-meta-item">
 
-                  <span><strong>Timings:</strong> <span data-branch-field="bachhaon.timings">Mon – Sat: 9 AM – 8 PM — Emergencies 24×7</span></span>
+                  <span><strong>Pharmacy hours:</strong> <span data-branch-field="bachhaon.pharmacyHours">Mon–Sat, 9 AM – 8 PM</span></span>
                 </div>
                 <div class="branch-meta-item">
 
@@ -205,7 +205,7 @@
               </div>
             </div>
             <div class="branch-card-footer">
-              <a href="bachhaon.html" class="btn btn-primary btn-sm">View Bachhaon branch</a>
+              <a href="bachhaon.html#visit" class="btn btn-primary btn-sm">View Bachhaon branch</a>
               <a href="https://maps.app.goo.gl/CFB9nVbpv3TwdhddA" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Get directions</a>
             </div>
           </article>
@@ -224,7 +224,7 @@
               <div class="branch-meta-list">
                 <div class="branch-meta-item">
 
-                  <span><strong>Timings:</strong> <span data-branch-field="mirzapur.timings">Open 24 × 7 — OPD: 9 AM – 7 PM</span></span>
+                  <span><strong>Pharmacy hours:</strong> <span data-branch-field="mirzapur.pharmacyHours">Open 24×7</span></span>
                 </div>
                 <div class="branch-meta-item">
 
@@ -233,7 +233,7 @@
               </div>
             </div>
             <div class="branch-card-footer">
-              <a href="mirzapur.html" class="btn btn-primary btn-sm">View Mirzapur branch</a>
+              <a href="mirzapur.html#visit" class="btn btn-primary btn-sm">View Mirzapur branch</a>
               <a href="https://maps.app.goo.gl/6AD3AFtXKYpPyvQA7" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Get directions</a>
             </div>
           </article>
@@ -252,7 +252,7 @@
               <div class="branch-meta-list">
                 <div class="branch-meta-item">
 
-                  <span><strong>Timings:</strong> <span data-branch-field="sigra.timings">Mon – Sat: 8 AM – 9 PM — Sun: 9 AM – 2 PM</span></span>
+                  <span><strong>Pharmacy hours:</strong> <span data-branch-field="sigra.pharmacyHours">Mon–Sat, 8 AM – 9 PM; Sun, 9 AM – 2 PM</span></span>
                 </div>
                 <div class="branch-meta-item">
 
@@ -261,7 +261,7 @@
               </div>
             </div>
             <div class="branch-card-footer">
-              <a href="city-hospital-sigra.html" class="btn btn-primary btn-sm">View Sigra branch</a>
+              <a href="city-hospital-sigra.html#visit" class="btn btn-primary btn-sm">View Sigra branch</a>
               <a href="https://maps.app.goo.gl/qzDBKggToLk9PEpKA" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Get directions</a>
             </div>
           </article>
@@ -301,7 +301,7 @@
             <div class="guideline-card">
 
               <div>
-                <h3>Valid Prescription for Schedule H / H1 / X Drugs</h3>
+                <h3 id="prescription-information">Valid Prescription for Schedule H / H1 / X Drugs</h3>
                 <p>Antibiotics, critical-care injectables, and Schedule H/H1/X medicines are strictly dispensed against a valid prescription from a Registered Medical Practitioner (RMP).</p>
               </div>
             </div>
@@ -309,7 +309,7 @@
             <div class="guideline-card">
 
               <div>
-                <h3>Transparent Medicine Return Policy</h3>
+                <h3 id="medicine-returns">Medicine return policy</h3>
                 <p>Unused, unopened strips and bottles (excluding cold-chain items, cut strips, and opened surgical packs) can be returned within 7 days along with the original computerized invoice.</p>
               </div>
             </div>
@@ -646,6 +646,45 @@
       </div>
     </section>
 
+    <section class="section section-alt pharmacy-faq" id="pharmacy-faq" aria-labelledby="pharmacy-faq-title">
+      <div class="container pharmacy-faq-panel">
+        <header class="pharmacy-faq-header">
+          <h2 class="section-title" id="pharmacy-faq-title">Pharmacy FAQ</h2>
+          <p class="section-desc">Practical answers for your next visit.</p>
+        </header>
+        <div class="pharmacy-faq-list">
+          <details name="pharmacy-questions" open>
+            <summary>How can I check if a medicine is in stock?</summary>
+            <p>Choose a branch in <a href="#inquiry">Ask about stock</a> and send the medicine name, strength and quantity, or call the pharmacy. Please check with the branch before travelling.</p>
+          </details>
+          <details name="pharmacy-questions">
+            <summary>Do I need to bring a prescription?</summary>
+            <p>Bring a valid prescription if your medicine requires one. If you are unsure, ask the pharmacist before your visit. See <a href="#prescription-information">prescription information</a>.</p>
+          </details>
+          <details name="pharmacy-questions">
+            <summary>Which pharmacy can I contact after hours?</summary>
+            <p>BLW and Mirzapur are listed as open 24×7. Bachhaon lists after-hours emergency pharmacy support. Sigra has published daytime and evening hours. <a href="#branches">Choose your branch</a> to see current listings and call before travelling outside regular hours.</p>
+          </details>
+          <details name="pharmacy-questions">
+            <summary>What should I bring for a medicine return?</summary>
+            <p>Bring your original invoice and check eligibility with the pharmacy before returning. The <a href="#medicine-returns">return policy</a> explains the time limit and which items are excluded.</p>
+          </details>
+          <details name="pharmacy-questions">
+            <summary>Can I get GST billing or cashless assistance?</summary>
+            <p>Ask your branch about billing and any documents you need to bring. For cashless or TPA assistance, check with the branch about eligibility before you visit.</p>
+          </details>
+          <details name="pharmacy-questions">
+            <summary>Which number should I call for pharmacy help?</summary>
+            <p>Call <a href="tel:+917800001895">+91-7800001895</a> or <a href="tel:+917800001896">+91-7800001896</a> and tell the team which branch you plan to visit.</p>
+          </details>
+        </div>
+        <div class="pharmacy-faq-contact">
+          <p>Still have a question?</p>
+          <a class="inquiry-call" href="#inquiry">Ask the pharmacy <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="gallery">
       <div class="container">
         <div class="section-header centered">
@@ -724,6 +763,7 @@
             <li><a href="#staff">Registered Pharmacists</a></li>
             <li><a href="#gallery">Store Gallery</a></li>
             <li><a href="#inquiry">Check Medicine Availability</a></li>
+            <li><a href="#pharmacy-faq">Pharmacy FAQ</a></li>
           </ul>
         </div>
 
@@ -757,7 +797,7 @@
               <strong>Hospital</strong> <a href="https://www.popularhospital.in/" target="_blank" rel="noopener noreferrer">www.popularhospital.in</a>
             </div>
             <div class="footer-contact-item">
-              <strong>Hours</strong> <span>Open 24 Hours — 7 Days a Week</span>
+              <strong>Hours</strong> <a href="#branches">Pharmacy hours by branch</a>
             </div>
           </div>
         </div>

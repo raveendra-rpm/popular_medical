@@ -2066,6 +2066,108 @@ h1, h2, h3, h4 {
 .inquiry-call, .hero-contact-link, .form-feedback a, .breadcrumb a { text-decoration: underline; text-underline-offset: .2em; }
 .hero-contact-link, .inquiry-call { color: var(--teal-900); font-weight: 600; font-size: .9rem; }
 .hero-contact-link + .hero-facts { margin-top: .55rem; }
+
+.patient-info-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: start;
+  gap: 1.5rem clamp(1.5rem, 5vw, 4rem);
+}
+.visit-address {
+  display: grid;
+  gap: .25rem;
+  max-width: 50ch;
+  margin: 1rem 0 .8rem;
+  color: var(--ink-900);
+  font-style: normal;
+}
+.visit-address strong { color: var(--teal-950); }
+.visit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: 1.15rem;
+}
+.visit-actions .btn { white-space: normal; }
+.visit-hours {
+  padding: clamp(1rem, 3vw, 1.65rem);
+  background: var(--teal-50);
+  border-left: 3px solid var(--teal-700);
+}
+.visit-hours h3 { margin-bottom: .65rem; font-size: 1.45rem; }
+.visit-hours-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
+  gap: .2rem .75rem;
+  padding-block: .65rem;
+  border-top: 1px solid var(--border);
+  font-size: .9rem;
+}
+.visit-hours-list dt { color: var(--teal-950); font-weight: 600; }
+.visit-hours-list dd { color: var(--ink-700); }
+.visit-hours-note { margin-top: .5rem; color: var(--ink-500); font-size: .85rem; }
+.pharmacy-faq { background: var(--teal-50); }
+.pharmacy-faq-panel { max-width: 980px; }
+.pharmacy-faq-header { text-align: center; margin: .4rem 0 clamp(1.25rem, 3vw, 2rem); }
+.pharmacy-faq-header .section-title, .pharmacy-faq-header .section-desc { margin-inline: auto; }
+.pharmacy-faq-list { display: grid; gap: .5rem; max-width: 720px; margin-inline: auto; }
+.pharmacy-faq-list details {
+  min-width: 0;
+  background: var(--white);
+  border: 1px solid var(--teal-100);
+  border-radius: .8rem;
+}
+.pharmacy-faq-list details[open] { background: var(--white); border-color: var(--teal-700); }
+.pharmacy-faq-list summary {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  padding: .65rem clamp(.75rem, 2vw, 1.2rem);
+  border-radius: inherit;
+  color: var(--teal-950);
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
+.pharmacy-faq-list summary::-webkit-details-marker { display: none; }
+.pharmacy-faq-list summary:focus-visible { outline: 3px solid #c88a39; outline-offset: 2px; }
+.pharmacy-faq-list details:not([open]) summary:hover { background: var(--teal-50); }
+.pharmacy-faq-list summary::after {
+  content: "";
+  flex: 0 0 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  color: var(--white);
+  background:
+    linear-gradient(currentColor, currentColor) center / .58rem 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px .58rem no-repeat,
+    var(--teal-900);
+}
+.pharmacy-faq-list details[open] summary::after {
+  color: var(--teal-900);
+  background: linear-gradient(currentColor, currentColor) center / .58rem 1px no-repeat var(--teal-100);
+}
+.pharmacy-faq-list p {
+  max-width: 66ch;
+  padding: 0 clamp(.75rem, 2vw, 1.2rem) 1rem;
+  color: var(--ink-700);
+  font-size: .95rem;
+}
+.pharmacy-faq-list a { text-decoration: underline; text-underline-offset: .2em; }
+.pharmacy-faq-contact { margin-top: 1.25rem; text-align: center; color: var(--ink-500); font-size: .875rem; }
+.pharmacy-faq-contact .inquiry-call { margin-top: 0; gap: .4rem; }
+
+@media (max-width: 768px) {
+  .patient-info-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .visit-hours-list > div { grid-template-columns: minmax(0, 1fr); }
+}
+
 .form-feedback a { font-weight: 700; }
 .form-grid .btn { white-space: normal; }
 .btn:disabled { opacity: .65; cursor: default; }

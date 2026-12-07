@@ -2297,3 +2297,565 @@ h1, h2, h3, h4 {
   .certificate-head { align-items: flex-start; flex-direction: column; }
   .lightbox { padding: .75rem; }
 }
+
+
+/* ==========================================================================
+   UPFSDA Public Disclosure Card, Form 20/21 Licence Cards & Medicine Price List
+   (Reference design: Fatima Hospital Pharmacy Public Disclosure)
+   ========================================================================== */
+.disclosure-section {
+  padding: 2.5rem 0 0;
+}
+
+.disclosure-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.disclosure-accent-bar {
+  height: 5px;
+  background: linear-gradient(90deg, var(--emerald-600) 0%, #34d399 45%, var(--teal-900) 100%);
+}
+
+.disclosure-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.35rem;
+  padding: 1.75rem 2rem;
+}
+
+.disclosure-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--emerald-100);
+  color: var(--emerald-700);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.disclosure-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.disclosure-title {
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 800;
+  color: var(--teal-950);
+  margin-bottom: 0.4rem;
+}
+
+.disclosure-lead {
+  font-size: 0.95rem;
+  color: var(--ink-500);
+  max-width: 720px;
+}
+
+.disclosure-order-pill {
+  margin-top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--emerald-50);
+  border: 1px solid #b6e6d4;
+  color: var(--teal-950);
+  padding: 0.5rem 0.95rem;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  flex-wrap: wrap;
+}
+
+.disclosure-order-pill svg {
+  color: var(--emerald-700);
+  flex-shrink: 0;
+}
+
+.disclosure-nav {
+  margin-top: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.disclosure-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--teal-950);
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+}
+
+.disclosure-pill-link svg {
+  color: var(--emerald-700);
+}
+
+.disclosure-pill-link:hover {
+  border-color: var(--emerald-600);
+  background: var(--emerald-50);
+  color: var(--emerald-700);
+}
+
+/* Structured UPFSDA Premises + Form 20 / Form 21 Card Layout (Fatima Hospital style) */
+.upfsda-licence-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.upfsda-premises-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.upfsda-dl-label {
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-500);
+}
+
+.upfsda-dl-value {
+  margin-top: 0.22rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  overflow-wrap: anywhere;
+}
+
+.upfsda-forms-grid {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.upfsda-form-box {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.15rem 1.25rem;
+}
+
+.upfsda-form-title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--emerald-700);
+  margin-bottom: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.upfsda-form-dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.upfsda-form-dl .span-2 {
+  grid-column: 1 / -1;
+}
+
+.upfsda-extra-strip {
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* Registered Pharmacists Section (Exact Fatima Hospital 3-Column Portrait Card Style) */
+.fatima-pharmacists-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  list-style: none;
+}
+
+.fatima-pharmacist-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.fatima-pharmacist-card:hover {
+  border-color: var(--teal-700);
+  transform: translateY(-2px);
+}
+
+.fatima-portrait-box {
+  width: 144px;
+  height: 176px;
+  border-radius: 16px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  color: var(--ink-400);
+  flex-shrink: 0;
+}
+
+.fatima-portrait-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.fatima-pharmacist-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.fatima-pharmacist-qual {
+  font-size: 0.88rem;
+  color: var(--ink-500);
+  margin-top: 0.15rem;
+}
+
+.fatima-pharmacist-reg {
+  margin-top: 0.35rem;
+  font-size: 0.88rem;
+  color: var(--ink-900);
+}
+
+.fatima-pharmacist-reg span {
+  font-weight: 700;
+}
+
+/* Medicine Price List Section (Exact Fatima Hospital Style) */
+.price-list-panel {
+  background: transparent;
+}
+
+.price-list-panel.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  background: var(--bg-page);
+  padding: 1.5rem 2rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.price-search-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.price-search-wrap {
+  position: relative;
+  flex: 1 1 320px;
+}
+
+.price-search-input {
+  width: 100%;
+  padding: 0.78rem 2.5rem 0.78rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-strong);
+  background: var(--white);
+  font-size: 0.92rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.price-search-input:focus {
+  outline: none;
+  border-color: var(--emerald-600);
+  box-shadow: 0 0 0 4px rgba(16, 138, 104, 0.12);
+}
+
+.price-search-clear {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--ink-500);
+  cursor: pointer;
+  font-size: 1.15rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.price-search-clear:hover {
+  background: var(--bg-muted);
+  color: var(--ink-900);
+}
+
+.price-search-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.78rem 1.5rem;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--emerald-600);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.price-search-submit:hover {
+  background: var(--emerald-700);
+}
+
+.price-fullscreen-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--emerald-600);
+  background: var(--emerald-50);
+  color: var(--teal-950);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.price-fullscreen-pill:hover {
+  background: var(--emerald-100);
+}
+
+.price-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--ink-500);
+  margin-bottom: 0.25rem;
+}
+
+.price-gst-line {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-900);
+  margin-bottom: 0.85rem;
+}
+
+.price-table-wrap {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: auto;
+  background: var(--white);
+  box-shadow: var(--shadow-xs);
+  max-height: 62vh;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 780px;
+}
+
+.price-table th,
+.price-table td {
+  padding: 0.82rem 0.95rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  font-size: 0.85rem;
+}
+
+.price-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--teal-950);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.price-table th.num,
+.price-table td.price-num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.price-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.price-table tbody tr:hover {
+  background: #f5fbfc;
+}
+
+.price-mfr {
+  font-weight: 600;
+  color: var(--ink-700);
+  font-size: 0.8rem;
+}
+
+.price-brand {
+  font-weight: 700;
+  color: var(--teal-950);
+}
+
+.price-generic {
+  color: var(--ink-500);
+  font-size: 0.81rem;
+  max-width: 340px;
+}
+
+.price-ptc {
+  font-weight: 700;
+  color: var(--emerald-700);
+}
+
+.price-empty-row {
+  text-align: center !important;
+  padding: 2rem 1rem !important;
+  color: var(--ink-500);
+}
+
+.price-pagination {
+  margin: 0.9rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.price-page-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 38px;
+  padding: 0 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-900);
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.price-page-btn:hover:not(:disabled) {
+  border-color: var(--emerald-600);
+  background: var(--emerald-50);
+}
+
+.price-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.price-page-label {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+/* Standalone Rounded White PTR/PTC Legend Card (exact reference screenshot style) */
+.ptr-legend-card {
+  margin-top: 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.35rem 1.5rem;
+  font-size: 0.89rem;
+  line-height: 1.65;
+  color: var(--ink-500);
+  display: grid;
+  gap: 0.45rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.ptr-legend-card .ptr-legend-bold {
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+@media (max-width: 920px) {
+  .upfsda-premises-grid,
+  .upfsda-forms-grid,
+  .upfsda-extra-strip {
+    grid-template-columns: 1fr;
+  }
+  .fatima-pharmacists-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .disclosure-body {
+    flex-direction: column;
+    padding: 1.25rem;
+  }
+  .upfsda-licence-card {
+    padding: 1.15rem;
+  }
+  .upfsda-form-dl {
+    grid-template-columns: 1fr;
+  }
+  .fatima-pharmacists-grid {
+    grid-template-columns: 1fr;
+  }
+  .fatima-pharmacist-card {
+    flex-direction: row;
+    text-align: left;
+    align-items: center;
+  }
+  .fatima-portrait-box {
+    width: 92px;
+    height: 112px;
+  }
+}

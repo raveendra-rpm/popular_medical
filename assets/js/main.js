@@ -19,7 +19,7 @@
     return phone.replace(/[^+\d]/g, "");
   }
 
-  /* 1. Hydrate Centralized Branch License & Pharmacist Fields */
+  /* 1. Hydrate Centralized Branch & License Fields */
   function hydrateBranchFields() {
     document.querySelectorAll("[data-branch-field]").forEach((el) => {
       const val = getBranchValue(el.getAttribute("data-branch-field"));
@@ -157,31 +157,7 @@
     });
   }
 
-  /* 6. Staff Filter Tabs (Homepage) */
-  function initStaffFilter() {
-    const tabs = document.querySelectorAll("[data-staff-filter]");
-    const cards = document.querySelectorAll("#staffGrid .staff-card");
-    if (!tabs.length || !cards.length) return;
-
-    tabs.forEach((tab) => {
-      tab.setAttribute("aria-pressed", String(tab.classList.contains("active")));
-      tab.addEventListener("click", () => {
-        const selected = tab.getAttribute("data-staff-filter");
-        tabs.forEach((button) => {
-          button.classList.toggle("active", button === tab);
-          button.setAttribute("aria-pressed", String(button === tab));
-        });
-
-        cards.forEach((card) => {
-          const branch = card.getAttribute("data-branch");
-          const visible = selected === "all" || branch === selected;
-          card.classList.toggle("hidden", !visible);
-        });
-      });
-    });
-  }
-
-  /* 7. Copy License / Pharmacist ID Buttons */
+  /* 6. Copy License ID Buttons */
   function initCopyButtons() {
     document.querySelectorAll("[data-copy-field]").forEach((btn) => {
       if (btn.disabled) {
@@ -340,7 +316,176 @@
     prepare.disabled = false;
   }
 
-  /* 10. Footer Year */
+  /* 10. UPFSDA Medicine Price List (Search, Pagination & Full-Screen View) */
+  function initMedicinePriceList() {
+    const section = document.getElementById("price-list");
+    if (!section) return;
+
+    const data = Array.isArray(window.POPULAR_MEDICINE_PRICES) ? window.POPULAR_MEDICINE_PRICES : [];
+    const meta = window.POPULAR_PRICE_LIST_META || {};
+
+    const searchForm = document.getElementById("priceSearchForm");
+    const searchInput = document.getElementById("priceSearchInput");
+    const clearBtn = document.getElementById("priceSearchClear");
+    const tbody = document.getElementById("priceTableBody");
+    const countEl = document.getElementById("priceShowingCount");
+    const updatedEl = document.getElementById("priceUpdatedOn");
+    const pageInfoEl = document.getElementById("pricePageInfo");
+    const prevBtn = document.getElementById("pricePrevBtn");
+    const nextBtn = document.getElementById("priceNextBtn");
+    const fullscreenBtn = document.getElementById("priceFullscreenBtn");
+    const panel = document.getElementById("priceListPanel");
+
+    if (!tbody) return;
+    if (updatedEl && meta.updatedOn) {
+      updatedEl.textContent = "Prices as on " + meta.updatedOn;
+    }
+
+    const pageSize = 10;
+    let currentPage = 1;
+    let filtered = data.slice();
+
+    function formatInr(val) {
+      const num = Number(val);
+      if (Number.isNaN(num)) return "—";
+      return "₹" + num.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function renderTable() {
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * pageSize;
+      const slice = filtered.slice(startIdx, startIdx + pageSize);
+
+      tbody.replaceChildren();
+
+      if (!slice.length) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 5;
+        td.className = "price-empty-row";
+        td.textContent = "No matching medicines found. Try another manufacturer, brand, or generic drug name.";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      } else {
+        slice.forEach((item) => {
+          const tr = document.createElement("tr");
+
+          const tdMfr = document.createElement("td");
+          tdMfr.className = "price-mfr";
+          tdMfr.textContent = item.manufacturer;
+
+          const tdBrand = document.createElement("td");
+          tdBrand.className = "price-brand";
+          tdBrand.textContent = item.brand;
+
+          const tdGen = document.createElement("td");
+          tdGen.className = "price-generic";
+          tdGen.textContent = item.generic;
+
+          const tdPtr = document.createElement("td");
+          tdPtr.className = "price-num mono";
+          tdPtr.textContent = formatInr(item.ptr);
+
+          const tdPtc = document.createElement("td");
+          tdPtc.className = "price-num price-ptc mono";
+          tdPtc.textContent = formatInr(item.ptc);
+
+          tr.append(tdMfr, tdBrand, tdGen, tdPtr, tdPtc);
+          tbody.appendChild(tr);
+        });
+      }
+
+      if (countEl) {
+        if (total === 0) {
+          countEl.textContent = "Showing 0 of " + data.length + " items";
+        } else {
+          const from = startIdx + 1;
+          const to = Math.min(startIdx + slice.length, total);
+          countEl.textContent = "Showing " + from + "–" + to + " of " + total + " items";
+        }
+      }
+
+      if (pageInfoEl) {
+        pageInfoEl.textContent = "Page " + currentPage + " of " + totalPages;
+      }
+      if (prevBtn) prevBtn.disabled = currentPage <= 1;
+      if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+    }
+
+    function applyFilter() {
+      const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      if (clearBtn) clearBtn.hidden = !q;
+      if (!q) {
+        filtered = data.slice();
+      } else {
+        filtered = data.filter((item) =>
+          item.manufacturer.toLowerCase().includes(q) ||
+          item.brand.toLowerCase().includes(q) ||
+          item.generic.toLowerCase().includes(q)
+        );
+      }
+      currentPage = 1;
+      renderTable();
+    }
+
+    if (searchForm) {
+      searchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        applyFilter();
+      });
+    }
+    if (searchInput) {
+      searchInput.addEventListener("input", applyFilter);
+    }
+    if (clearBtn && searchInput) {
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        applyFilter();
+        searchInput.focus();
+      });
+    }
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        if (currentPage > 1) {
+          currentPage -= 1;
+          renderTable();
+        }
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        if (currentPage < totalPages) {
+          currentPage += 1;
+          renderTable();
+        }
+      });
+    }
+
+    if (fullscreenBtn && panel) {
+      const toggleFullscreen = (forceState) => {
+        const next = typeof forceState === "boolean" ? forceState : !panel.classList.contains("is-fullscreen");
+        panel.classList.toggle("is-fullscreen", next);
+        document.body.style.overflow = next ? "hidden" : "";
+        fullscreenBtn.setAttribute("aria-pressed", String(next));
+        fullscreenBtn.textContent = next ? "Exit full screen" : "Full screen";
+      };
+
+      fullscreenBtn.addEventListener("click", () => toggleFullscreen());
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && panel.classList.contains("is-fullscreen")) {
+          toggleFullscreen(false);
+        }
+      });
+    }
+
+    renderTable();
+  }
+
+  /* 11. Footer Year */
   function setCurrentYear() {
     const yearEl = document.getElementById("currentYear");
     if (yearEl) {
@@ -353,10 +498,10 @@
     initStickyHeader();
     initDropdowns();
     initMobileDrawer();
-    initStaffFilter();
     initCopyButtons();
     initGalleryLightbox();
     initInquiryForm();
+    initMedicinePriceList();
     setCurrentYear();
   });
 })();

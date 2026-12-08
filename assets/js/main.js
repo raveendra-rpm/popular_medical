@@ -485,7 +485,39 @@
     renderTable();
   }
 
-  /* 11. Footer Year */
+  /* 11. Homepage Branch Licence Switcher (Fatima Hospital Card Style) */
+  function initLicenceBranchTabs() {
+    const card = document.getElementById("homeLicenceCard");
+    const tabs = document.querySelectorAll("[data-licence-branch]");
+    if (!card || !tabs.length) return;
+
+    function renderBranch(key) {
+      const data = branches[key];
+      if (!data) return;
+      card.querySelectorAll("[data-licence-slot]").forEach((el) => {
+        const field = el.getAttribute("data-licence-slot");
+        if (field && data[field]) {
+          el.textContent = data[field];
+        }
+      });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const key = tab.getAttribute("data-licence-branch");
+        tabs.forEach((btn) => {
+          const active = btn === tab;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+        renderBranch(key);
+      });
+    });
+
+    renderBranch("blw");
+  }
+
+  /* 12. Footer Year */
   function setCurrentYear() {
     const yearEl = document.getElementById("currentYear");
     if (yearEl) {
@@ -502,6 +534,7 @@
     initGalleryLightbox();
     initInquiryForm();
     initMedicinePriceList();
+    initLicenceBranchTabs();
     setCurrentYear();
   });
 })();

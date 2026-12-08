@@ -35,9 +35,9 @@
   --border-strong: #bfd3d9;
 
   /* Typography */
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'Plus Jakarta Sans', sans-serif;
 
   /* Layout & Rhythm */
   --container-max: 1220px;
@@ -128,7 +128,8 @@ h1, h2, h3, h4 {
 
 .mono {
   font-family: var(--font-mono);
-  font-size: 0.86em;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9em;
   letter-spacing: -0.01em;
 }
 
@@ -1778,13 +1779,14 @@ h1, h2, h3, h4 {
   --ink-400: #7e8987;
   --border: #d9d8d0;
   --border-strong: #bebfb8;
-  --font-display: Georgia, 'Times New Roman', serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'Plus Jakarta Sans', sans-serif;
   --container-max: 1180px;
-  --radius-sm: 3px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
-  --radius-pill: 3px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
   --shadow-xs: 0 1px 2px rgba(20, 43, 41, 0.04);
   --shadow-sm: 0 8px 24px rgba(20, 43, 41, 0.06);
   --shadow-md: 0 16px 40px rgba(20, 43, 41, 0.08);
@@ -1849,7 +1851,7 @@ h1, h2, h3, h4 {
 .section-title {
   max-width: 720px;
   font-size: clamp(1.85rem, 3vw, 2.75rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.12;
   margin-bottom: .65rem;
 }
@@ -2031,7 +2033,7 @@ h1, h2, h3, h4 {
 .team-stat-card.highlight .team-stat-value { color: var(--teal-900); }
 .team-stat-card.highlight .team-stat-label { color: var(--ink-900); }
 .team-stat-card.highlight .team-stat-sub { color: var(--ink-500); }
-.team-heading { font-size: clamp(1.45rem, 2.25vw, 1.85rem); margin-bottom: .7rem; }
+.team-heading { font-size: clamp(1.45rem, 2.25vw, 1.85rem); font-weight: 600; margin-bottom: .7rem; }
 .team-stat-value { font-family: var(--font-body); font-size: 1.55rem; font-weight: 600; }
 .team-stat-label { font-family: var(--font-body); font-weight: 600; }
 .filter-tab { border-radius: 2px; font-family: var(--font-body); min-height: 44px; }
@@ -2106,59 +2108,193 @@ h1, h2, h3, h4 {
 .visit-hours-list dt { color: var(--teal-950); font-weight: 600; }
 .visit-hours-list dd { color: var(--ink-700); }
 .visit-hours-note { margin-top: .5rem; color: var(--ink-500); font-size: .85rem; }
-.pharmacy-faq { background: var(--teal-50); }
-.pharmacy-faq-panel { max-width: 980px; }
-.pharmacy-faq-header { text-align: center; margin: .4rem 0 clamp(1.25rem, 3vw, 2rem); }
-.pharmacy-faq-header .section-title, .pharmacy-faq-header .section-desc { margin-inline: auto; }
-.pharmacy-faq-list { display: grid; gap: .5rem; max-width: 720px; margin-inline: auto; }
+.pharmacy-faq {
+  background: var(--bg-muted);
+}
+.pharmacy-faq-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  box-shadow: 0 18px 46px rgba(10, 46, 56, 0.06);
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(2rem, 4.5vw, 3.75rem);
+  align-items: stretch;
+}
+.pharmacy-faq-sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.25rem;
+}
+.pharmacy-faq-header {
+  text-align: left;
+  margin: 0;
+}
+.faq-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: var(--teal-50);
+  border: 1px solid var(--teal-100);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--teal-900);
+  letter-spacing: 0.04em;
+  margin-bottom: 1rem;
+}
+.faq-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald-600);
+  box-shadow: 0 0 0 3px rgba(16, 138, 104, 0.18);
+}
+.pharmacy-faq-header .section-title {
+  margin: 0 0 0.65rem;
+  color: var(--teal-950);
+  line-height: 1.15;
+}
+.pharmacy-faq-header .section-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-500);
+}
+.pharmacy-faq-contact {
+  text-align: left;
+  margin: 0;
+}
+.faq-contact-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-900);
+  margin-bottom: 0.35rem;
+}
+.faq-contact-sub {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--ink-500);
+  max-width: 28ch;
+  margin-bottom: 1.1rem;
+}
+.faq-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.72rem 1.45rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--teal-900) 0%, var(--emerald-600) 100%);
+  color: var(--white);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 10px 22px rgba(10, 77, 92, 0.24);
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+}
+.faq-contact-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(10, 77, 92, 0.3);
+}
+.pharmacy-faq-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  max-width: none;
+  align-content: start;
+}
 .pharmacy-faq-list details {
   min-width: 0;
-  background: var(--white);
-  border: 1px solid var(--teal-100);
-  border-radius: .8rem;
+  background: #f5f7f9;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  transition: background-color var(--transition), border-color var(--transition);
 }
-.pharmacy-faq-list details[open] { background: var(--white); border-color: var(--teal-700); }
+.pharmacy-faq-list details[open] {
+  background: #f3f7f8;
+  border-color: var(--border);
+}
 .pharmacy-faq-list summary {
-  display: flex;
-  min-height: 54px;
+  display: grid;
+  grid-template-columns: 2.1rem minmax(0, 1fr) 1.5rem;
   align-items: center;
-  justify-content: space-between;
-  gap: .65rem;
-  padding: .65rem clamp(.75rem, 2vw, 1.2rem);
+  gap: 0.75rem;
+  min-height: 58px;
+  padding: 0.95rem 1.25rem;
   border-radius: inherit;
-  color: var(--teal-950);
+  color: var(--ink-900);
+  font-size: 0.96rem;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.38;
   cursor: pointer;
   list-style: none;
 }
 .pharmacy-faq-list summary::-webkit-details-marker { display: none; }
 .pharmacy-faq-list summary:focus-visible { outline: 3px solid #c88a39; outline-offset: 2px; }
-.pharmacy-faq-list details:not([open]) summary:hover { background: var(--teal-50); }
+.pharmacy-faq-list details:not([open]) summary:hover { background: #edf3f5; }
+.faq-num {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-400);
+  font-variant-numeric: tabular-nums;
+}
+.faq-q {
+  min-width: 0;
+}
 .pharmacy-faq-list summary::after {
   content: "";
-  flex: 0 0 1.8rem;
-  height: 1.8rem;
-  border-radius: 50%;
-  color: var(--white);
+  width: 1.25rem;
+  height: 1.25rem;
+  justify-self: end;
+  color: var(--ink-700);
   background:
-    linear-gradient(currentColor, currentColor) center / .58rem 1px no-repeat,
-    linear-gradient(currentColor, currentColor) center / 1px .58rem no-repeat,
-    var(--teal-900);
+    linear-gradient(currentColor, currentColor) center / 0.78rem 1.6px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.6px 0.78rem no-repeat;
 }
 .pharmacy-faq-list details[open] summary::after {
   color: var(--teal-900);
-  background: linear-gradient(currentColor, currentColor) center / .58rem 1px no-repeat var(--teal-100);
+  background: linear-gradient(currentColor, currentColor) center / 0.78rem 1.6px no-repeat;
 }
 .pharmacy-faq-list p {
-  max-width: 66ch;
-  padding: 0 clamp(.75rem, 2vw, 1.2rem) 1rem;
-  color: var(--ink-700);
-  font-size: .95rem;
+  max-width: 62ch;
+  padding: 0 1.4rem 1.15rem calc(1.25rem + 2.1rem + 0.75rem);
+  color: var(--ink-500);
+  font-size: 0.9rem;
+  line-height: 1.65;
 }
-.pharmacy-faq-list a { text-decoration: underline; text-underline-offset: .2em; }
-.pharmacy-faq-contact { margin-top: 1.25rem; text-align: center; color: var(--ink-500); font-size: .875rem; }
-.pharmacy-faq-contact .inquiry-call { margin-top: 0; gap: .4rem; }
+.pharmacy-faq-list a {
+  color: var(--teal-900);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 900px) {
+  .pharmacy-faq-panel {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  .pharmacy-faq-sidebar {
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .pharmacy-faq-panel {
+    border-radius: 20px;
+    padding: 1.35rem;
+  }
+  .pharmacy-faq-list summary {
+    grid-template-columns: 1.75rem minmax(0, 1fr) 1.25rem;
+    padding: 0.85rem 1rem;
+    gap: 0.55rem;
+    font-size: 0.92rem;
+  }
+  .pharmacy-faq-list p {
+    padding: 0 1rem 1rem calc(1rem + 1.75rem + 0.55rem);
+  }
+}
 
 @media (max-width: 768px) {
   .patient-info-layout { grid-template-columns: minmax(0, 1fr); }
@@ -2406,6 +2542,38 @@ h1, h2, h3, h4 {
   border-color: var(--emerald-600);
   background: var(--emerald-50);
   color: var(--emerald-700);
+}
+
+/* Branch Selector Pills for Homepage Pharmacy & Licence Details */
+.licence-branch-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.15rem;
+}
+
+.licence-tab {
+  padding: 0.52rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-700);
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.licence-tab:hover {
+  border-color: var(--emerald-600);
+  color: var(--emerald-700);
+}
+
+.licence-tab.active {
+  background: var(--teal-900);
+  border-color: var(--teal-900);
+  color: var(--white);
 }
 
 /* Structured UPFSDA Premises + Form 20 / Form 21 Card Layout (Fatima Hospital style) */
@@ -2685,17 +2853,17 @@ h1, h2, h3, h4 {
 .price-table-wrap {
   border: 1px solid var(--border);
   border-radius: 16px;
-  overflow: auto;
+  overflow: hidden;
   background: var(--white);
   box-shadow: var(--shadow-xs);
-  max-height: 62vh;
+  max-height: none;
 }
 
 .price-table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  min-width: 780px;
+  min-width: 0;
 }
 
 .price-table th,
@@ -2708,15 +2876,13 @@ h1, h2, h3, h4 {
 }
 
 .price-table thead th {
-  position: sticky;
-  top: 0;
-  z-index: 5;
   background: var(--teal-950);
   color: var(--white);
   font-family: var(--font-display);
   font-size: 0.78rem;
   font-weight: 700;
-  white-space: nowrap;
+  white-space: normal;
+  line-height: 1.3;
 }
 
 .price-table th.num,
@@ -2835,6 +3001,15 @@ h1, h2, h3, h4 {
   }
 }
 
+@media (max-width: 768px) {
+  .price-table-wrap {
+    overflow-x: auto;
+  }
+  .price-table {
+    min-width: 640px;
+  }
+}
+
 @media (max-width: 640px) {
   .disclosure-body {
     flex-direction: column;
@@ -2857,5 +3032,340 @@ h1, h2, h3, h4 {
   .fatima-portrait-box {
     width: 92px;
     height: 112px;
+  }
+}
+
+
+/* ==========================================================================
+   Unified Border-Radius System (Matches Pharmacy & Licence Details: 24px / 16px / 12px / 999px)
+   ========================================================================== */
+.disclosure-card,
+.upfsda-licence-card,
+.fatima-pharmacist-card,
+.pharmacy-faq-panel,
+.inquiry-card,
+.certificate-card,
+.lightbox-inner {
+  border-radius: 24px;
+}
+
+.branch-card,
+.pharmacy-services .service-card,
+.branch-services .service-card,
+.team-stat-card,
+.mini-branch-link,
+.gallery-item,
+.gallery-item img,
+.upfsda-form-box,
+.price-table-wrap,
+.ptr-legend-card,
+.dropdown-menu,
+.visit-hours,
+.pharmacy-faq-list details {
+  border-radius: 16px;
+}
+
+.branches-grid,
+.other-branches-bar,
+.team-stats-grid {
+  gap: 1.15rem;
+  border: 0;
+}
+
+.branch-card,
+.branch-card:nth-child(odd),
+.mini-branch-link,
+.team-stat-card,
+.branch-services .service-card {
+  border: 1px solid var(--border);
+  background: var(--white);
+  box-shadow: var(--shadow-xs);
+}
+
+.team-stat-card.highlight {
+  background: var(--teal-50);
+  border-color: var(--teal-700);
+}
+
+.gallery-item {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.gallery-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--teal-700);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform 0.35s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.03);
+}
+
+.gallery-overlay {
+  position: static;
+  background: var(--white);
+  color: var(--ink-900);
+  padding: 0.9rem 1.1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.gallery-caption {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--teal-950);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.gallery-item:hover .gallery-caption {
+  color: var(--emerald-700);
+  text-decoration: none;
+}
+
+.btn,
+.field input,
+.field select,
+.field textarea,
+.dropdown-item,
+.copy-id-btn,
+.footer-logo-wrap,
+.footer-emergency,
+.faq-contact-btn,
+.menu-toggle,
+.drawer-close,
+.nav-link,
+.toast {
+  border-radius: 12px;
+}
+
+.status-badge,
+.disclosure-pill-link,
+.faq-pill-badge,
+.price-search-input,
+.price-search-submit,
+.price-fullscreen-pill,
+.price-page-btn {
+  border-radius: 999px;
+}
+
+@media (max-width: 640px) {
+  .disclosure-card,
+  .upfsda-licence-card,
+  .fatima-pharmacist-card,
+  .pharmacy-faq-panel,
+  .inquiry-card {
+    border-radius: 20px;
+  }
+  .team-stats-grid {
+    gap: 0.75rem;
+  }
+  .team-stat-card,
+  .team-stat-card:nth-child(odd) {
+    border: 1px solid var(--border);
+  }
+}
+
+
+/* ==========================================================================
+   Redesigned Pharmacy Services Cards (Inset Photo + Frosted Pill + Metrics Footer)
+   ========================================================================== */
+.pharmacy-services .services-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.pharmacy-services .service-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 10px;
+  border-radius: 26px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: 0 14px 36px rgba(10, 46, 56, 0.07);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.pharmacy-services .service-card::after {
+  display: none;
+}
+
+.pharmacy-services .service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px rgba(10, 46, 56, 0.12);
+  border-color: var(--teal-700);
+}
+
+.service-card-media {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 16 / 11;
+  background: var(--teal-950);
+}
+
+.pharmacy-services .service-card-image {
+  position: static;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pharmacy-services .service-card:hover .service-card-image {
+  transform: scale(1.04);
+}
+
+.service-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 20, 26, 0.88) 0%, rgba(8, 20, 26, 0.32) 52%, transparent 100%);
+  pointer-events: none;
+}
+
+.service-card-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  padding: 0.95rem 1rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.service-card-heading {
+  min-width: 0;
+}
+
+.pharmacy-services .service-card-heading h3 {
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.22;
+  margin: 0;
+}
+
+.service-card-heading span {
+  display: block;
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 0.14rem;
+}
+
+.service-card-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.46rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.service-card-pill:hover {
+  background: rgba(255, 255, 255, 0.34);
+  transform: translateY(-1px);
+}
+
+.service-card-body {
+  display: block;
+  padding: 0.9rem 0.55rem 0.4rem;
+}
+
+.service-card-info {
+  min-width: 0;
+}
+
+.service-status {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-900);
+  line-height: 1.25;
+}
+
+.pharmacy-services .service-card .service-sub {
+  font-size: 0.8rem;
+  color: var(--ink-500);
+  line-height: 1.45;
+  margin: 0.22rem 0 0.7rem;
+}
+
+.service-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+}
+
+.service-metrics strong {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-900);
+  line-height: 1.2;
+}
+
+.service-metrics span {
+  display: block;
+  font-size: 0.67rem;
+  color: var(--ink-400);
+  margin-top: 0.1rem;
+}
+
+.service-glyph-box {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: #f4f7f8;
+  border: 1px solid var(--border);
+  color: var(--teal-900);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1080px) {
+  .pharmacy-services .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .pharmacy-services .services-grid {
+    grid-template-columns: 1fr;
   }
 }

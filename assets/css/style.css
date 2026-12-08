@@ -2056,8 +2056,10 @@ h1, h2, h3, h4 {
 .lightbox-close, .lightbox-nav { width: 44px; height: 44px; }
 
 .guidelines-list { gap: 0; border-top: 1px solid var(--border); }
-.guideline-card { border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; padding: 1.4rem 0; }
-.guideline-card h3 { font-family: var(--font-body); font-size: .98rem; font-weight: 600; letter-spacing: 0; margin-bottom: .35rem; }
+.inquiry-card-solo {
+  max-width: 720px;
+  margin-inline: auto;
+}
 .inquiry-card { border-radius: 0; box-shadow: none; border-top: 4px solid var(--teal-900); padding: clamp(1.5rem, 4vw, 2.5rem); }
 .inquiry-card h2 { font-size: 1.75rem; margin-bottom: .45rem; }
 .branch-inquiry-grid { margin-bottom: 2rem; }
@@ -2654,10 +2656,10 @@ h1, h2, h3, h4 {
   gap: 1rem;
 }
 
-/* Registered Pharmacists Section (Exact Fatima Hospital 3-Column Portrait Card Style) */
+/* Registered Pharmacists Section (Fatima Hospital 4-Card Portrait Style) */
 .fatima-pharmacists-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.15rem;
   list-style: none;
 }
@@ -2755,7 +2757,7 @@ h1, h2, h3, h4 {
 
 .price-search-input {
   width: 100%;
-  padding: 0.78rem 2.5rem 0.78rem 1.25rem;
+  padding: 0.78rem 1.25rem;
   border-radius: var(--radius-pill);
   border: 1.5px solid var(--border-strong);
   background: var(--white);
@@ -2767,28 +2769,6 @@ h1, h2, h3, h4 {
   outline: none;
   border-color: var(--emerald-600);
   box-shadow: 0 0 0 4px rgba(16, 138, 104, 0.12);
-}
-
-.price-search-clear {
-  position: absolute;
-  right: 0.65rem;
-  top: 50%;
-  transform: translateY(-50%);
-  border: none;
-  background: transparent;
-  color: var(--ink-500);
-  cursor: pointer;
-  font-size: 1.15rem;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-}
-
-.price-search-clear:hover {
-  background: var(--bg-muted);
-  color: var(--ink-900);
 }
 
 .price-search-submit {
@@ -2990,14 +2970,17 @@ h1, h2, h3, h4 {
   color: var(--ink-900);
 }
 
+@media (max-width: 1080px) {
+  .fatima-pharmacists-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 920px) {
   .upfsda-premises-grid,
   .upfsda-forms-grid,
   .upfsda-extra-strip {
     grid-template-columns: 1fr;
-  }
-  .fatima-pharmacists-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -3368,4 +3351,331 @@ h1, h2, h3, h4 {
   .pharmacy-services .services-grid {
     grid-template-columns: 1fr;
   }
+}
+
+
+/* ==========================================================================
+   Pre-Footer CTA Banner & Trust Stats Strip (Popular Hospital Theme)
+   ========================================================================== */
+.popular-prefooter {
+  border-top: 1px solid var(--border);
+}
+
+.popular-cta-band {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 86% 35%, rgba(40, 74, 145, 0.48) 0%, rgba(11, 70, 125, 0.14) 40%, transparent 65%),
+    linear-gradient(125deg, #07152f 0%, #0b1c43 55%, #1e3a8a 100%);
+  color: var(--white);
+  padding: clamp(2.6rem, 5vw, 3.6rem) 0;
+}
+
+.popular-cta-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 46px 46px;
+  pointer-events: none;
+}
+
+.popular-cta-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.popular-cta-copy {
+  max-width: 640px;
+}
+
+.popular-cta-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #ff7a45;
+  margin-bottom: 0.65rem;
+}
+
+.popular-cta-title {
+  color: var(--white);
+  font-size: clamp(1.45rem, 2.7vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.24;
+  margin: 0;
+}
+
+.popular-cta-title span {
+  color: #ff7a45;
+}
+
+.popular-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.popular-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.55rem;
+  border-radius: 999px;
+  background: #E85222;
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(232, 82, 34, 0.34);
+  transition: background-color var(--transition), transform var(--transition);
+  white-space: nowrap;
+}
+
+.popular-cta-btn:hover {
+  background: #d1451a;
+  transform: translateY(-1px);
+}
+
+.popular-phone-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.45rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--transition), border-color var(--transition);
+  white-space: nowrap;
+}
+
+.popular-phone-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.popular-trust-strip {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.popular-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+}
+
+.popular-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.55rem 1.25rem;
+  border-right: 1px solid var(--border);
+}
+
+.popular-trust-item:last-child {
+  border-right: none;
+}
+
+.popular-trust-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FCEDE8;
+  color: #E85222;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.popular-trust-val {
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: #0b1c43;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.popular-trust-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-500);
+  margin-top: 0.18rem;
+}
+
+@media (max-width: 960px) {
+  .popular-trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .popular-trust-item:nth-child(2n) {
+    border-right: none;
+  }
+  .popular-trust-item:nth-child(-n+2) {
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 560px) {
+  .popular-trust-grid {
+    grid-template-columns: 1fr;
+  }
+  .popular-trust-item {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 1.15rem 0;
+  }
+  .popular-trust-item:last-child {
+    border-bottom: none;
+  }
+}
+
+
+/* ==========================================================================
+   Popular Hospital Blue Button Theme (https://www.popularhospital.in/)
+   Primary Blue: #0b467d | Hover Navy: #083c72 | Royal Blue: #1e3a8a
+   ========================================================================== */
+.btn-primary,
+.btn-emerald,
+.price-search-submit,
+.faq-contact-btn,
+.popular-cta-btn {
+  background: #0b467d;
+  border-color: #0b467d;
+  color: var(--white);
+  box-shadow: 0 8px 20px rgba(11, 70, 125, 0.24);
+}
+
+.btn-primary:hover,
+.btn-emerald:hover,
+.price-search-submit:hover,
+.faq-contact-btn:hover,
+.popular-cta-btn:hover {
+  background: #083c72;
+  border-color: #083c72;
+  color: var(--white);
+  box-shadow: 0 10px 24px rgba(8, 60, 114, 0.32);
+}
+
+.btn-outline,
+.btn-ghost {
+  background: var(--white);
+  color: #0b467d;
+  border-color: #bfd3e6;
+}
+
+.btn-outline:hover,
+.btn-ghost:hover {
+  background: #eef6fb;
+  border-color: #0b467d;
+  color: #083c72;
+}
+
+.price-fullscreen-pill {
+  border-color: #bfd3e6;
+  background: #eef6fb;
+  color: #0b467d;
+}
+
+.price-fullscreen-pill:hover {
+  background: #e0eef7;
+  border-color: #0b467d;
+  color: #083c72;
+}
+
+.price-page-btn:hover:not(:disabled),
+.disclosure-pill-link:hover,
+.copy-id-btn:hover {
+  background: #eef6fb;
+  border-color: #0b467d;
+  color: #0b467d;
+}
+
+.disclosure-pill-link:hover svg {
+  color: #0b467d;
+}
+
+.popular-cta-eyebrow,
+.popular-cta-title span {
+  color: #93c5fd;
+}
+
+.popular-trust-icon {
+  background: #eef6fb;
+  color: #0b467d;
+}
+
+/* ==========================================================================
+   Site Footer Color Theme (Matched to Website & Popular Hospital Blue Palette)
+   ========================================================================== */
+.site-footer {
+  background: linear-gradient(155deg, #07152f 0%, #0b1c43 58%, #0b467d 100%);
+  color: rgba(235, 243, 252, 0.86);
+  border-top: 3px solid #0b467d;
+}
+
+.site-footer .footer-grid {
+  border-bottom-color: rgba(147, 197, 253, 0.22);
+}
+
+.site-footer .footer-logo-wrap {
+  background: var(--white);
+  border: 1px solid rgba(191, 211, 230, 0.45);
+}
+
+.site-footer .footer-brand-sub {
+  color: #93c5fd;
+}
+
+.site-footer .footer-desc {
+  color: rgba(226, 236, 248, 0.82);
+}
+
+.site-footer .footer-heading {
+  color: var(--white);
+}
+
+.site-footer .footer-links a,
+.site-footer .footer-contact-item,
+.site-footer .footer-contact-item a {
+  color: rgba(219, 232, 246, 0.84);
+}
+
+.site-footer .footer-links a:hover,
+.site-footer .footer-contact-item a:hover {
+  color: #93c5fd;
+}
+
+.site-footer .footer-contact-item strong {
+  color: var(--white);
+}
+
+.site-footer .footer-emergency {
+  background: #0b467d;
+  border-color: rgba(147, 197, 253, 0.45);
+  color: var(--white);
+}
+
+.site-footer .footer-emergency:hover {
+  background: #083c72;
+  border-color: #93c5fd;
+  color: var(--white);
+}
+
+.site-footer .footer-bottom {
+  color: rgba(198, 216, 238, 0.78);
 }

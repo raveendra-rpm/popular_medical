@@ -189,134 +189,7 @@
     });
   }
 
-  /* 8. Gallery Lightbox */
-  function initGalleryLightbox() {
-    const items = Array.from(document.querySelectorAll("#galleryGrid .gallery-item"));
-    const lightbox = document.getElementById("lightbox");
-    if (!items.length || !lightbox) return;
-
-    const lbImg = document.getElementById("lightboxImg");
-    const lbTitle = document.getElementById("lightboxTitle");
-    const lbCount = document.getElementById("lightboxCount");
-    const lbClose = document.getElementById("lightboxClose");
-    const lbPrev = document.getElementById("lightboxPrev");
-    const lbNext = document.getElementById("lightboxNext");
-
-    let currentIndex = 0;
-    let lastFocusedElement = null;
-
-    const galleryData = items.map((item) => {
-      const img = item.querySelector("img");
-      const caption = item.querySelector(".gallery-caption");
-      return {
-        src: img ? img.getAttribute("src") : "",
-        caption: caption ? caption.textContent.trim() : ""
-      };
-    });
-
-    function renderSlide(idx) {
-      currentIndex = (idx + galleryData.length) % galleryData.length;
-      const slide = galleryData[currentIndex];
-      lbImg.src = slide.src;
-      lbTitle.textContent = slide.caption;
-      lbCount.textContent = (currentIndex + 1) + " / " + galleryData.length;
-    }
-
-    function openLightbox(idx) {
-      lastFocusedElement = document.activeElement;
-      renderSlide(idx);
-      lightbox.classList.add("open");
-      lightbox.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-      if (lbClose) window.setTimeout(() => lbClose.focus(), 0);
-    }
-
-    function closeLightbox() {
-      lightbox.classList.remove("open");
-      lightbox.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
-        lastFocusedElement.focus();
-      }
-    }
-
-    items.forEach((item, index) => {
-      item.addEventListener("click", () => openLightbox(index));
-      item.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openLightbox(index);
-        }
-      });
-    });
-
-    if (lbClose) lbClose.addEventListener("click", closeLightbox);
-    if (lbPrev) lbPrev.addEventListener("click", () => renderSlide(currentIndex - 1));
-    if (lbNext) lbNext.addEventListener("click", () => renderSlide(currentIndex + 1));
-
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (!lightbox.classList.contains("open")) return;
-      if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowLeft") renderSlide(currentIndex - 1);
-      if (e.key === "ArrowRight") renderSlide(currentIndex + 1);
-      if (e.key === "Tab") {
-        const controls = [lbClose, lbPrev, lbNext].filter(Boolean);
-        const first = controls[0];
-        const last = controls[controls.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    });
-  }
-
-  /* 9. Pharmacy stock inquiry */
-  function initInquiryForm() {
-    const form = document.getElementById("medicineInquiryForm");
-    const feedback = document.getElementById("inquiryFeedback");
-    if (!form || !feedback) return;
-
-    const branchInput = form.elements.inquiryBranch;
-    const itemInput = form.elements.medicineList;
-    const prepare = form.querySelector("[type='submit']");
-    if (!branchInput || !itemInput || !prepare) return;
-
-    form.addEventListener("input", () => {
-      itemInput.setCustomValidity("");
-      feedback.replaceChildren();
-      feedback.classList.remove("show");
-    });
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const items = itemInput.value.trim();
-      if (!items) {
-        itemInput.setCustomValidity("Enter a medicine or surgical item.");
-        itemInput.reportValidity();
-        return;
-      }
-
-      const message = "Medicine availability inquiry\nBranch: " + branchInput.value + "\nItems: " + items;
-      const link = document.createElement("a");
-      link.href = "https://wa.me/917800001895?text=" + encodeURIComponent(message);
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Review and send in WhatsApp";
-      feedback.replaceChildren("Your message is ready. ", link, " (opens in a new tab).");
-      feedback.classList.add("show");
-      link.focus();
-    });
-    prepare.disabled = false;
-  }
-
-  /* 10. UPFSDA Medicine Price List (Search, Pagination & Full-Screen View) */
+  /* 9. UPFSDA Medicine Price List (Search, Pagination & Full-Screen View) */
   function initMedicinePriceList() {
     const section = document.getElementById("price-list");
     if (!section) return;
@@ -326,7 +199,6 @@
 
     const searchForm = document.getElementById("priceSearchForm");
     const searchInput = document.getElementById("priceSearchInput");
-    const clearBtn = document.getElementById("priceSearchClear");
     const tbody = document.getElementById("priceTableBody");
     const countEl = document.getElementById("priceShowingCount");
     const updatedEl = document.getElementById("priceUpdatedOn");
@@ -417,7 +289,6 @@
 
     function applyFilter() {
       const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
-      if (clearBtn) clearBtn.hidden = !q;
       if (!q) {
         filtered = data.slice();
       } else {
@@ -439,13 +310,6 @@
     }
     if (searchInput) {
       searchInput.addEventListener("input", applyFilter);
-    }
-    if (clearBtn && searchInput) {
-      clearBtn.addEventListener("click", () => {
-        searchInput.value = "";
-        applyFilter();
-        searchInput.focus();
-      });
     }
     if (prevBtn) {
       prevBtn.addEventListener("click", () => {
@@ -531,8 +395,6 @@
     initDropdowns();
     initMobileDrawer();
     initCopyButtons();
-    initGalleryLightbox();
-    initInquiryForm();
     initMedicinePriceList();
     initLicenceBranchTabs();
     setCurrentYear();
